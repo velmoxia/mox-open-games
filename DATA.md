@@ -1,6 +1,6 @@
 # Mox Open Games: what each game records
 
-*Open for comment since 23 December 2026. If something is missing for this data to be useful to you, that is exactly what we want to hear.*
+*Open for comment since 23 December 2026 (corrected the same day: the two sources record different things). If something is missing for this data to be useful to you, that is exactly what we want to hear.*
 
 **Part of Human Mox · FCT project 2026.08728.CPCA · Deucalion supercomputer (Portugal)**
 
@@ -15,26 +15,39 @@ It is not meant to compete with Lichess in size. Its purpose is narrower: an ind
 | Astrolipse chess tables | Chess tables inside a 3D world on the real map. A person sits down and plays an "explorer", which is labelled as a robot. | Collecting since 12 December 2026 |
 | Chess in the Garden | A filmed chess game on velmoxia.com. | Built, collection not switched on yet |
 
-## What is recorded for every game
+## What is recorded
 
-- **The moves**, as standard PGN in the Lichess style.
-- **The clock after every move** (`[%clk]`), for both sides. Think time per move can be derived from it.
-- **Time control**: 5, 10 or 15 minutes, no increment.
-- **The engine and its level**: Stockfish 19 lite, Skill Level 0, 6 or 14 (shown to the player as Beginner, Medium, Strong). It runs in the player's browser.
-- **The colour the person played.**
-- **The result.**
-- **How the game ended**: mate, draw, resignation, time, or the person walked away.
-- **The number of moves.**
-- **When it was played** (UTC).
-- **The source** (Astrolipse table or Garden).
-- **A 12-letter code in place of the player.** The same person gets the same code, so games by one player can be grouped. It is derived with a keyed hash and cannot be turned back into an account.
+The two sources do not record the same things. This table is exact.
+
+| | Astrolipse chess tables | Chess in the Garden |
+|---|---|---|
+| Moves, as PGN in the Lichess style | yes | yes |
+| Time per move | clock after every move (`[%clk]`) | clock after every move, or think time when played without a clock |
+| Time control | 5, 10 or 15 minutes, no increment | with or without a clock |
+| Engine | Stockfish 19 lite, Skill Level 0, 6 or 14 | Stockfish 19 lite, at the level chosen for the opponent |
+| Colour the person played | yes | yes |
+| Result | yes | yes |
+| How the game ended (mate, draw, resignation, time, walked away) | yes | not as a separate field |
+| Number of moves | yes | from the PGN |
+| Whether the person asked for a hint on a move | no hints exist | yes, per move |
+| When it was played | date and time (UTC) | month only |
+| Player code | 12 letters; the same person gets the same code | none |
+| Shortest game kept | any | 10 half-moves |
+
+The 12-letter code is derived with a keyed hash and cannot be turned back into an account. It lets games by one player be grouped.
+
+Garden games carry no code, no day and no time. That is deliberate, and it has a cost: once published, a Garden game cannot be linked to anyone, so it cannot be withdrawn on request. The player is told this before playing.
 
 Players are named `Human` and `Stockfish 19 lite (skill N)` in the PGN.
+
+## Consent
+
+- **Astrolipse tables:** games are saved by default, as stated in the terms, and the player can choose "Do not save this game" before starting.
+- **Chess in the Garden:** the player is asked before the first game, with two buttons of the same size and nothing preselected: "Yes, share my games" or "No, just play". After each game there is a "Leave this one out" button.
 
 ## What is never recorded
 
 - No name, no username, no e-mail. The game record holds no IP address.
-- No game at all if the player chooses "Do not save this game" before starting.
 
 ## Known limits
 
@@ -55,7 +68,7 @@ Players are named `Human` and `Stockfish 19 lite (skill N)` in the PGN.
 
 1. What is missing from the list above for this to be useful as an evaluation set?
 2. Should we ask players for a self-declared level, or does that add more noise than signal?
-3. Should we publish the exact time of each game, or only the date?
+3. The two sources differ: one keeps a player code and the exact time, the other keeps neither. Which is more useful for evaluation, and is the code worth its privacy cost?
 4. Is it worth recording the device type (touch or mouse)?
 5. For a later blind test (the person does not know whether the opponent is an engine or a human-like model): what would you insist on in the design?
 
