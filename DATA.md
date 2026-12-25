@@ -1,6 +1,6 @@
 # Mox Open Games: what each game records
 
-*Open for comment since 23 December 2026 (updated the same day: Chess in the Garden is now collecting, under one rule written for all our games). If something is missing for this data to be useful to you, that is exactly what we want to hear.*
+*Open for comment since 23 December 2026 (updated on 25 December: Chess in the Garden has a second setting, Chess on the Starship, collecting under the same rule). If something is missing for this data to be useful to you, that is exactly what we want to hear.*
 
 **Part of Human Mox · FCT project 2026.08728.CPCA · Deucalion supercomputer (Portugal)**
 
@@ -14,10 +14,13 @@ It is not meant to compete with Lichess in size. Its purpose is narrower: an ind
 |---|---|---|
 | Astrolipse chess tables | Chess tables inside a 3D world on the real map. A person sits down and plays an "explorer", which is labelled as a robot. | Collecting since 12 December 2026 |
 | [Chess in the Garden](https://velmoxia.com/chess-in-the-garden/) | A calm game against Luna, an opponent on film, on velmoxia.com. | Collecting since 23 December 2026 (trial version) |
+| [Chess on the Starship](https://velmoxia.com/chess-on-the-starship/) | The same game in another setting: Iris, a 3D robot on a starship, instead of Luna. Same rules, engine, level and clocks. | Collecting since 25 December 2026 (trial version) |
 
 ## What is recorded
 
 The Garden already follows the rule we wrote for all our games (`spec 1`). The Astrolipse tables still use the older one and will move to it. This table is exact.
+
+Chess on the Starship is the Garden with another opponent and another place. Everything said below about the Garden is true for it too, and both send `source` as `jardim`. To tell them apart, use `level` (`Luna` or `Iris`), `build` (`jardim-…` or `nave-…`) or the PGN `Event` (`Velmoxia Chess in the Garden` or `Velmoxia Chess on the Starship`). The device keeps one player code for both, so the same person can be compared in the two settings.
 
 | | Astrolipse chess tables | Chess in the Garden |
 |---|---|---|
@@ -46,14 +49,14 @@ In Astrolipse the 12-letter code is derived with a keyed hash and cannot be turn
 
 Garden games carry no day and no time, and we do not know whose code is whose. That is deliberate, and it has a cost: once published, a Garden game cannot be withdrawn on request. The player is told this before playing.
 
-In the Garden, the time of the first move starts when the person presses Start, so it includes Luna's greeting.
+In the Garden, the time of the first move starts when the person presses Start, so it includes the greeting by Luna or Iris.
 
 Players are named `Human` and `Stockfish 19 lite`, with its skill level, in the PGN.
 
 ## Consent
 
 - **Astrolipse tables:** games are saved by default, as stated in the terms, and the player can choose "Do not save this game" before starting.
-- **Chess in the Garden:** the player is asked before the first game, with two buttons of the same size and nothing preselected: "Yes, share my games" or "No, just play". After each game there is a "Leave this one out" button. If the page is closed halfway through a game, that game is sent as `abandoned`; the player is told so before saying yes.
+- **Chess in the Garden and Chess on the Starship:** the player is asked once, before the first game in either of them, with two buttons of the same size and nothing preselected: "Yes, share my games" or "No, just play". After each game there is a "Leave this one out" button. If the page is closed halfway through a game, that game is sent as `abandoned`; the player is told so before saying yes.
 
 ## What is never recorded
 
@@ -66,6 +69,7 @@ Players are named `Human` and `Stockfish 19 lite`, with its skill level, in the 
 - **No rating.** We do not know how strong each person is, beyond what their games show.
 - **The opponent is not human-like.** It is a weakened Stockfish. Its think time is randomised between about half a second and a few seconds, so engine clock times say nothing about difficulty.
 - **The person knows they are playing a robot.**
+- **The opponent does not look the same everywhere.** Luna is a filmed character and Iris is a 3D robot. The engine behind them is identical, so any difference in how people play is about the setting, but the choice of setting is theirs and not random.
 - **Mobile and desktop are mixed.** The Garden records touch or mouse; the Astrolipse tables do not.
 
 ## The plan
